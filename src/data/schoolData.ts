@@ -36,7 +36,7 @@ export const CAMPUS_IMAGES = {
   classroom: '/src/assets/images/classroom_learning_1796392232542.jpg',
   scienceComputerLab: '/src/assets/images/science_computer_lab_1796392232470.jpg',
   library: '/src/assets/images/school_library_study_1796392231375.jpg',
-  sports: '/src/assets/images/students_sports_campus_1796392232449.jpg',
+  sports: '/assets/aistudio/FB_IMG_1796530225554_59226992.jpg',
   cultural: '/src/assets/images/cultural_annual_program_1796392233622.jpg',
 };
 
@@ -404,6 +404,7 @@ export interface FacilityItem {
   highlights: string[];
   image?: string;
   imageAlt?: string;
+  imageObjectPosition?: string;
   illustrationType?: 'sanitation' | 'courtyard' | 'safety';
 }
 
@@ -463,6 +464,9 @@ export const FACILITIES: FacilityItem[] = [
       'Dedicated spaces for team sports, track drills, and inter-house competitions that nurture teamwork and physical wellbeing.',
     highlights: ['Football & outdoor games', 'Track & fitness drills', 'Annual sports meet hosting'],
     image: CAMPUS_IMAGES.sports,
+    imageAlt:
+      'Students standing on the 1st, 2nd, and 3rd place podium during Sports Meet at Shaileshwori English Boarding School',
+    imageObjectPosition: 'object-[center_28%]',
   },
   {
     id: 'sanitation',
