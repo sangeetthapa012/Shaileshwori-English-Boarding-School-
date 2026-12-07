@@ -18,12 +18,12 @@ export type PageId =
 export const SCHOOL_INFO = {
   name: 'Shaileshwori English Boarding School',
   shortName: 'Shaileshwori School',
-  motto: 'Learn Through Reality Attain To Humanity',
+  motto: 'Education with inspiration, encouragement and culture',
   locationShort: 'Dhangadhi-5, Kailali, Nepal',
   locationFull: 'Dhangadhi Sub-Metropolitan City, Ward No. 5, Kailali, Sudurpashchim Province, Nepal',
   medium: 'English Medium Instruction',
-  phonePlaceholder: '+977-91-000000 (Office Placeholder)',
-  secondaryPhonePlaceholder: '+977-9800000000 (Inquiry Placeholder)',
+  phonePlaceholder: '091-520431',
+  secondaryPhonePlaceholder: '9848474097',
   emailPlaceholder: 'info@shaileshworischool.edu.np (Placeholder)',
   officeHours: 'Sunday – Friday · 9:00 AM – 4:00 PM',
   heroDescription:
@@ -845,7 +845,7 @@ export const PAGE_META: Record<PageId, { title: string; description: string }> =
   home: {
     title: 'Shaileshwori English Boarding School | Dhangadhi-5, Kailali, Nepal',
     description:
-      'Shaileshwori English Boarding School in Dhangadhi-5, Kailali, Sudurpashchim Province, Nepal — Learn Through Reality Attain To Humanity.',
+      'Shaileshwori English Boarding School in Dhangadhi-5, Kailali, Sudurpashchim Province, Nepal — Education with inspiration, encouragement and culture.',
   },
   about: {
     title: 'About Us | Shaileshwori English Boarding School',

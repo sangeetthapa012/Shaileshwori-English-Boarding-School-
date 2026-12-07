@@ -3,12 +3,10 @@ import {
   CheckCircle2,
   Clock,
   Facebook,
-  Instagram,
   Mail,
   MapPin,
   Phone,
   Send,
-  Youtube,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { PageId } from '../data/schoolData';
@@ -182,8 +180,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-2.5">
                     <a
-                      href="#facebook-school-link"
-                      onClick={(e) => e.preventDefault()}
+                      href="https://www.facebook.com/share/1A3WHCk4VC/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={ui.footer.facebookAria}
                       className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
@@ -191,22 +190,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       <span>Facebook</span>
                     </a>
                     <a
-                      href="#instagram-school-link"
-                      onClick={(e) => e.preventDefault()}
-                      aria-label={ui.footer.instagramAria}
+                      href="#mail-school-link"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document.getElementById('contact-name')?.focus();
+                      }}
+                      aria-label={ui.footer.mailAria}
                       className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      <Instagram className="h-4 w-4 text-[#1D4ED8] dark:text-amber-400" />
-                      <span>Instagram</span>
-                    </a>
-                    <a
-                      href="#youtube-school-link"
-                      onClick={(e) => e.preventDefault()}
-                      aria-label={ui.footer.youtubeAria}
-                      className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    >
-                      <Youtube className="h-4 w-4 text-[#1D4ED8] dark:text-amber-400" />
-                      <span>YouTube</span>
+                      <Mail className="h-4 w-4 text-[#1D4ED8] dark:text-amber-400" />
+                      <span>{ui.contactPage.emailLabel}</span>
                     </a>
                   </div>
                 </div>

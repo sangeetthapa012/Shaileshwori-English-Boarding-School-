@@ -38,6 +38,7 @@ export interface UiTranslations {
     copyrightSuffix: string;
     locationLine: string;
     facebookAria: string;
+    mailAria: string;
     instagramAria: string;
     youtubeAria: string;
   };
@@ -341,6 +342,7 @@ const EN_UI: UiTranslations = {
     copyrightSuffix: 'All rights reserved.',
     locationLine: 'Dhangadhi-5, Kailali · Sudurpashchim Province, Nepal',
     facebookAria: 'School Facebook Page',
+    mailAria: 'School Email Contact',
     instagramAria: 'School Instagram Page',
     youtubeAria: 'School YouTube Channel',
   },
@@ -709,6 +711,7 @@ const NE_UI: UiTranslations = {
     copyrightSuffix: 'सर्वाधिकार सुरक्षित।',
     locationLine: 'धनगढी–५, कैलाली · सुदूरपश्चिम प्रदेश, नेपाल',
     facebookAria: 'विद्यालयको फेसबुक पृष्ठ',
+    mailAria: 'विद्यालयको इमेल सम्पर्क',
     instagramAria: 'विद्यालयको इन्स्टाग्राम पृष्ठ',
     youtubeAria: 'विद्यालयको युट्युब च्यानल',
   },

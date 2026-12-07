@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
+import { Facebook, Mail, MapPin, Phone } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { PageId } from '../data/schoolData';
 import { SchoolCrest } from './SchoolCrest';
@@ -41,37 +41,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="#facebook-placeholder"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('contact');
-                }}
+                href="https://www.facebook.com/share/1A3WHCk4VC/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={ui.footer.facebookAria}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-colors hover:border-amber-400 hover:text-amber-400"
               >
                 <Facebook className="h-4 w-4" />
               </a>
               <a
-                href="#instagram-placeholder"
+                href="#mail-placeholder"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('contact');
                 }}
-                aria-label={ui.footer.instagramAria}
+                aria-label={ui.footer.mailAria}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-colors hover:border-amber-400 hover:text-amber-400"
               >
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a
-                href="#youtube-placeholder"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('contact');
-                }}
-                aria-label={ui.footer.youtubeAria}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-colors hover:border-amber-400 hover:text-amber-400"
-              >
-                <Youtube className="h-4 w-4" />
+                <Mail className="h-4 w-4" />
               </a>
             </div>
           </div>
@@ -108,7 +95,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                <span>{data.schoolInfo.phonePlaceholder}</span>
+                <span>
+                  {data.schoolInfo.phonePlaceholder}, {data.schoolInfo.secondaryPhonePlaceholder}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
