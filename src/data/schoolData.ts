@@ -375,7 +375,7 @@ export const LEADERSHIP_STAFF: LeadershipStaffMember[] = [
     name: 'Kabita Ale Magar',
     designation: 'Pre-Primary Coordinator',
     roleCategory: 'Early Childhood Coordination',
-    image: 'https://i.ibb.co/jZrtXdHs/IMG-20261207-WA0022.jpg',
+    image: 'https://i.ibb.co/8g05MdJs/file-000000002f84820887d22b3434d2f75c.png',
     imageAlt: 'Kabita Ale Magar, Pre-Primary Coordinator of Shaileshwori English Boarding School',
   },
   {
