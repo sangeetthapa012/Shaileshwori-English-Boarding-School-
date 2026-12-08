@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Facebook className="h-4 w-4" />
               </a>
               <a
-                href="#mail-placeholder"
+                href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('contact');

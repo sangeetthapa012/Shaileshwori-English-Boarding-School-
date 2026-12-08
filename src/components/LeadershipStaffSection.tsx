@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, Award, Briefcase, Calculator } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Briefcase, Calculator, ShieldCheck, Users } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LeadershipStaffMember, PageId } from '../data/schoolData';
 import { EditorialImage } from './EditorialImage';
+import { ScrollReveal } from './ScrollReveal';
 
 interface LeadershipStaffSectionProps {
   variant?: 'home' | 'teachers';
@@ -13,9 +14,12 @@ const ROLE_ICONS: Record<
   LeadershipStaffMember['id'],
   React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
 > = {
+  chairperson: ShieldCheck,
   'vice-principal': Award,
   coordinator: Calculator,
   accountant: Briefcase,
+  'pre-primary-coordinator': BookOpen,
+  'other-teachers': Users,
 };
 
 export const LeadershipStaffSection: React.FC<LeadershipStaffSectionProps> = ({
@@ -31,7 +35,8 @@ export const LeadershipStaffSection: React.FC<LeadershipStaffSectionProps> = ({
       className="bg-white py-16 sm:py-20 dark:bg-slate-950"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-end dark:border-slate-800">
+        <ScrollReveal>
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-end dark:border-slate-800">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-amber-400">
               {ui.leadershipStaff.kicker}
@@ -59,19 +64,25 @@ export const LeadershipStaffSection: React.FC<LeadershipStaffSectionProps> = ({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* 3-Column Desktop / 2-Column Tablet / 1-Column Mobile Grid */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {data.leadershipStaff.map((member) => {
+          {data.leadershipStaff.map((member, index) => {
             const Icon = ROLE_ICONS[member.id];
             const isCoordinator = member.id === 'coordinator';
-            const isLeadership = member.id === 'vice-principal';
+            const isLeadership =
+              member.id === 'chairperson' || member.id === 'vice-principal';
 
             return (
-              <article
+              <ScrollReveal
                 key={member.id}
-                className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 dark:bg-slate-900 ${
+                delayMs={(index % 3) * 80}
+                className="h-full"
+              >
+                <article
+                  className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 dark:bg-slate-900 ${
                   isLeadership
                     ? 'border-slate-200 border-t-2 border-t-[#D97706] hover:border-[#1D4ED8]/40 dark:border-slate-800 dark:border-t-amber-400 dark:hover:border-amber-400/40'
                     : 'border-slate-200 hover:border-[#1D4ED8]/35 dark:border-slate-800 dark:hover:border-amber-400/40'
@@ -85,11 +96,13 @@ export const LeadershipStaffSection: React.FC<LeadershipStaffSectionProps> = ({
                     loading="lazy"
                     containerClassName="h-full w-full"
                     className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                    fallbackLabel={member.designation}
+                    fallbackLabel={
+                      member.name ? `${member.name} — ${member.designation}` : member.designation
+                    }
                   />
                 </div>
 
-                {/* Role & Designation Details */}
+                {/* Name, Role & Designation Details */}
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center gap-3">
@@ -107,13 +120,27 @@ export const LeadershipStaffSection: React.FC<LeadershipStaffSectionProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-serif text-2xl font-bold text-[#0B1F3A] dark:text-white">
-                      {member.designation}
-                    </h3>
+                    {member.name ? (
+                      <>
+                        <h3 className="mt-4 font-serif text-2xl font-bold text-[#0B1F3A] dark:text-white">
+                          {member.name}
+                        </h3>
+                        <p className="mt-1 text-base font-semibold text-[#1D4ED8] dark:text-amber-300">
+                          {member.designation}
+                        </p>
+                      </>
+                    ) : (
+                      <h3 className="mt-4 font-serif text-2xl font-bold text-[#0B1F3A] dark:text-white">
+                        {member.designation}
+                      </h3>
+                    )}
 
                     {member.secondaryDesignation && (
-                      <div className="mt-2.5 flex items-start gap-2 text-sm font-semibold text-[#1D4ED8] dark:text-amber-300">
-                        <Calculator className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <div className="mt-2 flex items-start gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                        <Calculator
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706] dark:text-amber-400"
+                          aria-hidden="true"
+                        />
                         <span>{member.secondaryDesignation}</span>
                       </div>
                     )}
@@ -123,7 +150,8 @@ export const LeadershipStaffSection: React.FC<LeadershipStaffSectionProps> = ({
                     {data.schoolInfo.name}
                   </div>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

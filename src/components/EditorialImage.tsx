@@ -24,34 +24,51 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   fetchPriority = 'auto',
 }) => {
   const [activeSrc, setActiveSrc] = useState(src);
-  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(() =>
-    isImageCached(src) ? 'loaded' : 'loading'
-  );
+  const [retryCount, setRetryCount] = useState(0);
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(() => {
+    if (!src) return 'error';
+    return isImageCached(src) ? 'loaded' : 'loading';
+  });
   const [instantReveal, setInstantReveal] = useState<boolean>(() => isImageCached(src));
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const retryTimerRef = useRef<number | null>(null);
 
   useLayoutEffect(() => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
     setActiveSrc(src);
-    if (isImageCached(src)) {
+    setRetryCount(0);
+    if (!src) {
+      setStatus('error');
+      setInstantReveal(false);
+    } else if (isImageCached(src)) {
       setStatus('loaded');
       setInstantReveal(true);
     } else {
       setStatus('loading');
       setInstantReveal(false);
     }
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
   }, [src]);
 
   useLayoutEffect(() => {
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
-      markImageLoaded(activeSrc);
+      markImageLoaded(src);
       setStatus('loaded');
       setInstantReveal(true);
     }
-  }, [activeSrc]);
+  }, [activeSrc, src]);
 
   const handleLoad = () => {
-    markImageLoaded(activeSrc);
+    markImageLoaded(src);
     setStatus('loaded');
   };
 
@@ -60,6 +77,15 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
       setActiveSrc(fallbackSrc);
       setStatus(isImageCached(fallbackSrc) ? 'loaded' : 'loading');
       setInstantReveal(isImageCached(fallbackSrc));
+      return;
+    }
+    if (retryCount === 0 && src.startsWith('http')) {
+      retryTimerRef.current = window.setTimeout(() => {
+        setRetryCount(1);
+        const separator = src.includes('?') ? '&' : '?';
+        setActiveSrc(`${src}${separator}_r=1`);
+        setStatus('loading');
+      }, 1800);
       return;
     }
     setStatus('error');

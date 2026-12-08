@@ -53,7 +53,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
       nextErrors.fullName = true;
     }
     const cleanPhone = form.phone.trim();
-    if (!cleanPhone || cleanPhone.length < 7) {
+    const digitCount = (cleanPhone.match(/[0-9०-९]/g) || []).length;
+    if (!cleanPhone || digitCount < 7 || digitCount > 15) {
       nextErrors.phone = true;
     }
     if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
@@ -65,12 +66,35 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     return nextErrors;
   };
 
+  const buildMailtoUrl = (): string => {
+    const topicText = ui.contactPage.topics[form.subject];
+    const emailSubject = `${topicText} - ${form.fullName.trim()}`;
+    const emailLines = [
+      `Name: ${form.fullName.trim()}`,
+      `Phone: ${form.phone.trim()}`,
+      form.email.trim() ? `Email: ${form.email.trim()}` : null,
+      `Inquiry Topic: ${topicText}`,
+      '',
+      'Message:',
+      form.message.trim(),
+    ].filter((line): line is string => line !== null);
+
+    return `mailto:sebs524215@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailLines.join('\n'))}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
       setSubmitted(true);
+      const mailtoUrl = buildMailtoUrl();
+      const link = document.createElement('a');
+      link.href = mailtoUrl;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
   };
 
@@ -190,11 +214,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       <span>Facebook</span>
                     </a>
                     <a
-                      href="#mail-school-link"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById('contact-name')?.focus();
-                      }}
+                      href={`mailto:${data.schoolInfo.emailPlaceholder}`}
                       aria-label={ui.footer.mailAria}
                       className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
@@ -240,13 +260,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                           <strong>{ui.contactPage.topics[form.subject]}</strong>{' '}
                           {ui.contactPage.validatedSuffix}
                         </p>
-                        <button
-                          type="button"
-                          onClick={handleReset}
-                          className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] dark:bg-amber-500 dark:text-slate-950"
-                        >
-                          {ui.contactPage.resetForm}
-                        </button>
+                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                          <a
+                            href={buildMailtoUrl()}
+                            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                          >
+                            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{ui.contactPage.sendEmailNow}</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={handleReset}
+                            className="inline-flex min-h-[40px] items-center rounded-lg border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-slate-800"
+                          >
+                            {ui.contactPage.resetForm}
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>

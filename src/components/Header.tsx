@@ -105,8 +105,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* About Us with Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setOpenDropdown('about')}
-            onMouseLeave={() => setOpenDropdown(null)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setOpenDropdown('about');
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setOpenDropdown(null);
+            }}
           >
             <button
               type="button"
@@ -167,8 +171,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Academics with Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setOpenDropdown('academics')}
-            onMouseLeave={() => setOpenDropdown(null)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setOpenDropdown('academics');
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setOpenDropdown(null);
+            }}
           >
             <button
               type="button"

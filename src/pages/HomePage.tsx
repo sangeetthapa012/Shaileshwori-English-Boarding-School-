@@ -6,6 +6,7 @@ import { EditorialImage } from '../components/EditorialImage';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { LeadershipStaffSection } from '../components/LeadershipStaffSection';
 import { LearningStagesSection } from '../components/LearningStagesSection';
+import { SeeAchievementsSection } from '../components/SeeAchievementsSection';
 import { TestimonialCarousel } from '../components/TestimonialCarousel';
 import {
   FacilityVisualGraphic,
@@ -199,23 +200,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   ))}
                 </div>
 
-                {/* Calligraphic signature element */}
+                {/* Principal signature */}
                 <div className="mt-8 flex flex-col items-start gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
-                  <svg
-                    width="170"
-                    height="36"
-                    viewBox="0 0 170 36"
-                    fill="none"
-                    className="text-[#0B1F3A] dark:text-amber-400"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6 26C18 11 26 8 31 21C34 29 45 11 54 17C61 21 66 24 76 16C84 9 91 25 104 20C118 15 136 18 164 15"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
+                  <div className="overflow-hidden rounded-md border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700">
+                    <img
+                      src="https://i.ibb.co/yc8yTpcG/Cam-Scanner-08-12-2026-07-18.jpg"
+                      alt={data.principalMessage.signatureLabel}
+                      width={639}
+                      height={210}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="h-12 w-auto max-w-[190px] object-contain sm:h-14"
                     />
-                  </svg>
+                  </div>
                   <div className="space-y-0.5">
                     <p className="text-xs font-semibold text-[#0B1F3A] dark:text-white">
                       {data.principalMessage.namePlaceholder}
@@ -233,6 +231,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* E. Structure and Stages of Student Learning */}
       <LearningStagesSection variant="home" onNavigate={onNavigate} />
+
+      {/* SEE Examination Achievements – 2081 */}
+      <SeeAchievementsSection variant="home" />
 
       {/* F. Dedicated Educators & Mentors */}
       <LeadershipStaffSection variant="home" onNavigate={onNavigate} />

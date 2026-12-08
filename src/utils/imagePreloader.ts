@@ -1,11 +1,5 @@
 import {
-  ACADEMIC_PROGRAMS,
-  ACTIVITY_CATEGORIES,
   CAMPUS_IMAGES,
-  FACILITIES,
-  GALLERY_ITEMS,
-  LEADERSHIP_STAFF,
-  LEARNING_FACILITIES,
   PRINCIPAL_MESSAGE,
 } from '../data/schoolData';
 
@@ -91,14 +85,11 @@ export function startBackgroundImageWarmup(): void {
     PRINCIPAL_MESSAGE.photoUrl,
   ]);
 
+  // Only warm up same-origin local assets in the background so external image hosts
+  // are never hit by burst requests that can trigger temporary 503/404 rate limits.
   const secondaryUrls = collectUniqueUrls([
-    ...ACADEMIC_PROGRAMS.map((item) => item.image),
-    ...LEADERSHIP_STAFF.map((item) => item.image),
-    ...LEARNING_FACILITIES.map((item) => item.image),
-    ...FACILITIES.map((item) => item.image),
-    ...ACTIVITY_CATEGORIES.flatMap((group) => group.photos.map((p) => p.image)),
-    ...GALLERY_ITEMS.map((item) => item.image),
     CAMPUS_IMAGES.campus,
+    CAMPUS_IMAGES.classroom,
     CAMPUS_IMAGES.scienceComputerLab,
     CAMPUS_IMAGES.library,
     CAMPUS_IMAGES.sports,

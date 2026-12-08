@@ -24,7 +24,7 @@ export const SCHOOL_INFO = {
   medium: 'English Medium Instruction',
   phonePlaceholder: '091-520431',
   secondaryPhonePlaceholder: '9848474097',
-  emailPlaceholder: 'info@shaileshworischool.edu.np (Placeholder)',
+  emailPlaceholder: 'sebs524215@gmail.com',
   officeHours: 'Sunday – Friday · 9:00 AM – 4:00 PM',
   heroDescription:
     'A disciplined, welcoming learning community in Dhangadhi-5, Kailali dedicated to strong academic foundations, ethical character, and well-rounded student growth.',
@@ -320,7 +320,14 @@ export const TEACHER_PROFILES: TeacherProfile[] = [
 ];
 
 export interface LeadershipStaffMember {
-  id: 'vice-principal' | 'coordinator' | 'accountant';
+  id:
+    | 'chairperson'
+    | 'vice-principal'
+    | 'coordinator'
+    | 'accountant'
+    | 'pre-primary-coordinator'
+    | 'other-teachers';
+  name?: string;
   designation: string;
   secondaryDesignation?: string;
   roleCategory: string;
@@ -330,27 +337,78 @@ export interface LeadershipStaffMember {
 
 export const LEADERSHIP_STAFF: LeadershipStaffMember[] = [
   {
+    id: 'chairperson',
+    name: 'Nirpa Odd',
+    designation: 'Chairperson',
+    roleCategory: 'School Leadership',
+    image: 'https://i.ibb.co/LhdvQsSp/IMG-20261208-WA0007.jpg',
+    imageAlt: 'Nirpa Odd, Chairperson of Shaileshwori English Boarding School',
+  },
+  {
     id: 'vice-principal',
+    name: 'Bindu Jora',
     designation: 'Vice-Principal',
     roleCategory: 'Educational Leadership',
     image: 'https://i.ibb.co/5gnQK0rW/1796479547629.jpg',
-    imageAlt: 'Vice-Principal of Shaileshwori English Boarding School',
+    imageAlt: 'Bindu Jora, Vice-Principal of Shaileshwori English Boarding School',
   },
   {
     id: 'coordinator',
+    name: 'Chandra Dev Joshi',
     designation: 'Coordinator',
     secondaryDesignation: 'Mathematics Teacher (Grades 9 & 10)',
     roleCategory: 'Academic Coordination',
     image: 'https://i.ibb.co/yjwGs6J/FB-IMG-1796457045419.jpg',
     imageAlt:
-      'Coordinator and Mathematics Teacher (Grades 9 & 10) at Shaileshwori English Boarding School',
+      'Chandra Dev Joshi, Coordinator and Mathematics Teacher (Grades 9 & 10) at Shaileshwori English Boarding School',
   },
   {
     id: 'accountant',
+    name: 'Ramesh Chaudhary',
     designation: 'Accountant',
     roleCategory: 'Administration & Finance',
     image: 'https://i.ibb.co/wFhpKG66/FB-IMG-1796476012993.jpg',
-    imageAlt: 'Accountant of Shaileshwori English Boarding School',
+    imageAlt: 'Ramesh Chaudhary, Accountant of Shaileshwori English Boarding School',
+  },
+  {
+    id: 'pre-primary-coordinator',
+    name: 'Kabita Ale Magar',
+    designation: 'Pre-Primary Coordinator',
+    roleCategory: 'Early Childhood Coordination',
+    image: 'https://i.ibb.co/jZrtXdHs/IMG-20261207-WA0022.jpg',
+    imageAlt: 'Kabita Ale Magar, Pre-Primary Coordinator of Shaileshwori English Boarding School',
+  },
+  {
+    id: 'other-teachers',
+    designation: 'Other Teachers',
+    roleCategory: 'Teaching Faculty',
+    image: 'https://i.ibb.co/JYLPVLd/IMG-20261207-WA0018.jpg',
+    imageAlt: 'Other Teachers at Shaileshwori English Boarding School',
+  },
+];
+
+export interface SeeAchievementItem {
+  id: string;
+  batchTitle: string;
+  highestGpa: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const SEE_ACHIEVEMENTS: SeeAchievementItem[] = [
+  {
+    id: 'see-2081-1st',
+    batchTitle: '2081 SEE Examination Batch – 1st',
+    highestGpa: '3.85',
+    image: 'https://i.ibb.co/Z1BKcwrr/IMG-20261207-WA0014.jpg',
+    imageAlt: '2081 SEE Examination Batch – 1st at Shaileshwori English Boarding School',
+  },
+  {
+    id: 'see-2081-2nd',
+    batchTitle: '2081 SEE Examination Batch – 2nd',
+    highestGpa: '3.95',
+    image: 'https://i.ibb.co/0jVd2PN1/IMG-20261207-WA0024.jpg',
+    imageAlt: '2081 SEE Examination Batch – 2nd at Shaileshwori English Boarding School',
   },
 ];
 
@@ -544,6 +602,22 @@ export const ACTIVITY_CATEGORIES: ActivityCategoryGroup[] = [
         caption: 'Physical fitness and sportsmanship across school competitions.',
         image: 'https://i.ibb.co/8Db8kHBH/FB-IMG-1796411062439.jpg',
       },
+      {
+        id: 'sports-04',
+        categoryFilter: 'Annual Sports',
+        categoryLabel: 'Annual Sports',
+        title: 'Annual Sports · School Sports Activities',
+        caption: 'Sports activities at Shaileshwori English Boarding School.',
+        image: 'https://i.ibb.co/j9WRfYvW/IMG-20261207-WA0013.jpg',
+      },
+      {
+        id: 'sports-05',
+        categoryFilter: 'Annual Sports',
+        categoryLabel: 'Annual Sports',
+        title: 'Annual Sports · Student Sports Participation',
+        caption: 'Sports activities at Shaileshwori English Boarding School.',
+        image: 'https://i.ibb.co/ZRfBN7M2/IMG-20261207-WA0021.jpg',
+      },
     ],
   },
   {
@@ -678,59 +752,108 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-01',
-    title: 'School Life & Activities · 01',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/hJzQgKy6/FB-IMG-1796408770043.jpg',
   },
   {
     id: 'gal-02',
-    title: 'School Life & Activities · 02',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/k62BjXN4/FB-IMG-1796408742119.jpg',
   },
   {
     id: 'gal-03',
-    title: 'School Life & Activities · 03',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/rRm0WRMt/FB-IMG-1796408713169.jpg',
   },
   {
     id: 'gal-04',
-    title: 'School Life & Activities · 04',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/JwrfJbsf/FB-IMG-1796408475568.jpg',
   },
   {
     id: 'gal-05',
-    title: 'School Life & Activities · 05',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/5h9pyXbH/FB-IMG-1796408482501.jpg',
   },
   {
     id: 'gal-06',
-    title: 'School Life & Activities · 06',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/mCBN4rYv/FB-IMG-1796408544346.jpg',
   },
   {
     id: 'gal-07',
-    title: 'School Life & Activities · 07',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/B5T3yVZL/FB-IMG-1796408625790.jpg',
   },
   {
     id: 'gal-08',
-    title: 'School Life & Activities · 08',
+    title: 'School Life & Activities',
     category: 'School Moments',
     caption: 'Official school photograph · Shaileshwori English Boarding School.',
     image: 'https://i.ibb.co/fzSv6dfr/FB-IMG-1796408612831.jpg',
+  },
+  {
+    id: 'gal-10',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/TD4JhL73/IMG-20261207-WA0019.jpg',
+  },
+  {
+    id: 'gal-11',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/GfLhvJGZ/IMG-20261207-WA0031.jpg',
+  },
+  {
+    id: 'gal-12',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/pBd67hKT/IMG-20261207-WA0028.jpg',
+  },
+  {
+    id: 'gal-13',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/QvYNDVxj/IMG-20261207-WA0026.jpg',
+  },
+  {
+    id: 'gal-14',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/JW5bfYZH/IMG-20261207-WA0017.jpg',
+  },
+  {
+    id: 'gal-15',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/wFRrHHg8/IMG-20261207-WA0011.jpg',
+  },
+  {
+    id: 'gal-16',
+    title: 'School Life & Activities',
+    category: 'School Moments',
+    caption: 'Official school photograph · Shaileshwori English Boarding School.',
+    image: 'https://i.ibb.co/JRs4Z2wG/IMG-20261207-WA0009.jpg',
   },
 ];
 

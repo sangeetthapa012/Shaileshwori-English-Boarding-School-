@@ -98,6 +98,13 @@ export interface UiTranslations {
     introSuffix: string;
     browseDirectory: string;
   };
+  seeAchievements: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    highestGpaLabel: string;
+    schoolLabel: string;
+  };
   learningFacilities: {
     kicker: string;
     title: string;
@@ -263,6 +270,7 @@ export interface UiTranslations {
     validatedPrefix: string;
     validatedMiddle: string;
     validatedSuffix: string;
+    sendEmailNow: string;
     resetForm: string;
     fullNameLabel: string;
     fullNamePlaceholder: string;
@@ -409,6 +417,14 @@ const EN_UI: UiTranslations = {
       'Meet the educational leadership, academic coordination, and administrative team supporting students and daily school operations at ',
     introSuffix: '.',
     browseDirectory: 'Browse Staff Directory',
+  },
+  seeAchievements: {
+    kicker: 'Academic Excellence · 2081',
+    title: 'SEE Examination Achievements',
+    subtitle:
+      'Recognizing the academic accomplishment and dedication of our 2081 Secondary Education Examination (SEE) batches.',
+    highestGpaLabel: 'Highest GPA',
+    schoolLabel: 'Secondary Education Examination (SEE)',
   },
   learningFacilities: {
     kicker: 'Core Academic Spaces',
@@ -624,13 +640,14 @@ const EN_UI: UiTranslations = {
     formKicker: 'Inquiry Form · Frontend Demonstration',
     formTitle: 'Send an Inquiry Message',
     formNote:
-      'This form validates entries on the frontend for demonstration purposes only and does not transmit or store submitted information.',
-    validatedTitle: 'Demonstration Form Validated',
+      'Validating and submitting this form opens your email app pre-addressed to sebs524215@gmail.com so you can send your inquiry directly.',
+    validatedTitle: 'Inquiry Ready to Send',
     validatedPrefix: 'Thank you,',
-    validatedMiddle: 'Your inquiry preview for',
+    validatedMiddle: 'Your inquiry for',
     validatedSuffix:
-      'has been validated cleanly. Because this website runs strictly on the frontend without a backend server, please call or visit our Dhangadhi-5 office directly for official assistance.',
-    resetForm: 'Reset Demonstration Form',
+      'has been validated and prepared for email to sebs524215@gmail.com. If your email app did not open automatically, click the email button below.',
+    sendEmailNow: 'Send Email to sebs524215@gmail.com',
+    resetForm: 'Reset Form',
     fullNameLabel: 'Parent / Visitor Name *',
     fullNamePlaceholder: 'Enter full name',
     fullNameError: 'Please enter your full name.',
@@ -652,7 +669,7 @@ const EN_UI: UiTranslations = {
       'Write your question regarding admissions, school visits, or academics...',
     messageError: 'Please enter a brief message (at least 10 characters).',
     requiredNote: '* Required fields for validation demo',
-    submitButton: 'Validate & Preview Inquiry',
+    submitButton: 'Send',
     faqSectionTitle: 'Common Parent & Visitor Questions',
   },
   map: {
@@ -777,6 +794,14 @@ const NE_UI: UiTranslations = {
     introSuffix:
       ' मा विद्यार्थीहरूलाई मार्गदर्शन गर्ने र दैनिक विद्यालय सञ्चालनमा सहयोग पुर्‍याउने शैक्षिक नेतृत्व, शैक्षिक समन्वय तथा प्रशासनिक टोलीसँग परिचित हुनुहोस्।',
     browseDirectory: 'शिक्षक तथा कर्मचारी सूची हेर्नुहोस्',
+  },
+  seeAchievements: {
+    kicker: 'शैक्षिक उत्कृष्टता · २०८१',
+    title: 'एस.ई.ई. परीक्षा उपलब्धिहरू',
+    subtitle:
+      'हाम्रो विद्यालयका २०८१ सालका माध्यमिक शिक्षा परीक्षा (एस.ई.ई.) ब्याचहरूको लगनशीलता र शैक्षिक उपलब्धिको सम्मान।',
+    highestGpaLabel: 'उच्चतम जीपीए',
+    schoolLabel: 'माध्यमिक शिक्षा परीक्षा (एस.ई.ई.)',
   },
   learningFacilities: {
     kicker: 'मुख्य शैक्षिक कक्षहरू',
@@ -994,13 +1019,14 @@ const NE_UI: UiTranslations = {
     formKicker: 'सोधपुछ फारम · फ्रन्टएन्ड नमुना',
     formTitle: 'सोधपुछ सन्देश पठाउनुहोस्',
     formNote:
-      'यो फारमले नमुना प्रदर्शनका लागि मात्र फ्रन्टएन्डमा विवरण प्रमाणीकरण गर्दछ र पठाइएको जानकारी सर्भरमा पठाउँदैन वा भण्डारण गर्दैन।',
-    validatedTitle: 'नमुना फारम प्रमाणित भयो',
+      'यो फारम प्रमाणित गरी पठाउँदा तपाईंको इमेल एप sebs524215@gmail.com ठेगानासहित खुल्नेछ, जहाँबाट तपाईंले आफ्नो सोधपुछ सन्देश सीधै पठाउन सक्नुहुनेछ।',
+    validatedTitle: 'सोधपुछ इमेल पठाउन तयार छ',
     validatedPrefix: 'धन्यवाद,',
     validatedMiddle: 'तपाईंको सोधपुछ विषय',
     validatedSuffix:
-      'को पूर्वावलोकन सफलतापूर्वक प्रमाणित भएको छ। यो वेबसाइट ब्याकएन्ड सर्भर बिना फ्रन्टएन्डमा मात्र चल्ने भएकाले आधिकारिक सहायताका लागि कृपया धनगढी–५ स्थित विद्यालय कार्यालयमा फोन वा प्रत्यक्ष सम्पर्क गर्नुहोस्।',
-    resetForm: 'नमुना फारम रिसेट गर्नुहोस्',
+      'को विवरण प्रमाणित भई sebs524215@gmail.com मा इमेल पठाउन तयार भएको छ। यदि तपाईंको इमेल एप स्वतः खुलेन भने तलको इमेल बटन थिच्नुहोस्।',
+    sendEmailNow: 'sebs524215@gmail.com मा इमेल पठाउनुहोस्',
+    resetForm: 'फारम रिसेट गर्नुहोस्',
     fullNameLabel: 'अभिभावक / आगन्तुकको नाम *',
     fullNamePlaceholder: 'पूरा नाम लेख्नुहोस्',
     fullNameError: 'कृपया आफ्नो पूरा नाम लेख्नुहोस्।',
@@ -1021,7 +1047,7 @@ const NE_UI: UiTranslations = {
     messagePlaceholder: 'भर्ना, विद्यालय भ्रमण वा शैक्षिक विषयमा आफ्नो प्रश्न लेख्नुहोस्...',
     messageError: 'कृपया कम्तीमा १० अक्षरको संक्षिप्त सन्देश लेख्नुहोस्।',
     requiredNote: '* प्रमाणीकरण नमुनाका लागि आवश्यक क्षेत्रहरू',
-    submitButton: 'जाँच गरी सन्देश पूर्वावलोकन गर्नुहोस्',
+    submitButton: 'पठाउनुहोस्',
     faqSectionTitle: 'अभिभावक तथा आगन्तुकहरूका सामान्य प्रश्नहरू',
   },
   map: {

@@ -6,6 +6,7 @@ import { EditorialImage } from '../components/EditorialImage';
 import { FourPillarsSection } from '../components/FourPillarsSection';
 import { LearningStagesSection } from '../components/LearningStagesSection';
 import { PageHeader } from '../components/PageHeader';
+import { SeeAchievementsSection } from '../components/SeeAchievementsSection';
 
 interface AcademicsPageProps {
   onNavigate: (page: PageId, sectionId?: string) => void;
@@ -149,6 +150,9 @@ export const AcademicsPage: React.FC<AcademicsPageProps> = ({ onNavigate }) => {
 
       {/* The Four Pillars of Education */}
       <FourPillarsSection />
+
+      {/* SEE Examination Achievements – 2081 */}
+      <SeeAchievementsSection variant="academics" />
     </div>
   );
 };
