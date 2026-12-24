@@ -28,6 +28,7 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 const BLOCKED_FILES = new Set(['server.mjs', 'package.json', 'bun.lock', 'metadata.json', '.env', '.env.example']);
