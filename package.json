@@ -1,0 +1,13 @@
+{
+  "name": "shaileshwori-english-boarding-school",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static HTML5, CSS3, and Vanilla JavaScript website for Shaileshwori English Boarding School. Zero runtime dependencies; deployable directly to GitHub Pages.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --input-type=module -e \"console.log('Static HTML/CSS/JS site ready — no build step required.')\"",
+    "lint": "node --input-type=module -e \"import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]); const files = ['sw.js', 'server.mjs', ...walk('data'), ...walk('js')].filter((f) => f.endsWith('.js') || f.endsWith('.mjs')); for (const f of files) execFileSync(process.execPath, ['--check', f]); console.log('Syntax OK:', files.length, 'files');\""
+  }
+}

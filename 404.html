@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shaileshwori English Boarding School</title>
+    <script>
+      (function () {
+        var valid = ['home', 'about', 'academics', 'teachers', 'facilities', 'events', 'gallery', 'contact'];
+        var segments = window.location.pathname.split('/').filter(Boolean);
+        var last = segments[segments.length - 1] || '';
+        var hash = valid.indexOf(last.toLowerCase()) !== -1 ? '#' + last.toLowerCase() : '#home';
+        var basePath = valid.indexOf(last.toLowerCase()) !== -1
+          ? '/' + segments.slice(0, -1).join('/') + (segments.length > 1 ? '/' : '')
+          : './';
+        window.location.replace(basePath + 'index.html' + hash);
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=./index.html#home" />
+  </head>
+  <body style="font-family: sans-serif; padding: 2rem; text-align: center;">
+    <p>Redirecting to <a href="./index.html#home">Shaileshwori English Boarding School</a>...</p>
+  </body>
+</html>

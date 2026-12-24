@@ -1,0 +1,392 @@
+/* Custom animations, transitions, interactive accordion/drawer states & accessibility */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lightboxReveal {
+  from {
+    opacity: 0;
+    transform: scale3d(0.985, 0.985, 1);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatGentleAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    transform: scale3d(1.07, 1.07, 1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes spotlightFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deckSwapFront {
+  from {
+    opacity: 0.45;
+    transform: scale3d(0.94, 0.94, 1) translate3d(0, 18px, 0) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+/* Page & modal transitions */
+.page-transition-enter {
+  animation: pageFadeIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel-reveal-enter {
+  animation: panelReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lightbox-reveal-enter {
+  animation: lightboxReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lightbox-fade-enter {
+  animation: lightboxFade 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-gentle-alt {
+  animation: floatGentleAlt 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 11s ease-out forwards;
+  will-change: transform;
+}
+
+/* Staggered hero entrance */
+.hero-stagger-1 {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-stagger-2 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+.hero-stagger-3 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+.hero-stagger-4 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+/* Scroll progress rail pinned beneath header */
+#scroll-progress-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  background-image: linear-gradient(to right, #1d4ed8, #d97706, #eab308);
+  will-change: transform;
+}
+
+/* One-shot scroll reveal primitives */
+[data-reveal="fade"] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade"].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="mask"] {
+  clip-path: inset(6% 0% 0% 0% round 0.75rem);
+  opacity: 0.7;
+  transform: scale3d(1.04, 1.04, 1);
+  transition: clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: clip-path, opacity, transform;
+}
+
+[data-reveal="mask"].is-visible {
+  clip-path: inset(0% 0% 0% 0% round 0.75rem);
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+.word-token {
+  opacity: 0.22;
+  transition: opacity 0.14s linear;
+  will-change: opacity;
+}
+
+/* Header dropdown panels */
+.header-dropdown-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -6px, 0) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.18s linear;
+}
+
+.header-dropdown-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+/* Mobile navigation drawer */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.22s ease;
+}
+
+.mobile-drawer > div {
+  overflow: hidden;
+}
+
+.mobile-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* FAQ Accordion smooth expand/collapse */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.24s ease;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Expanding horizontal accordion (Facilities & Dedicated Educators) */
+.accordion-flex-panel {
+  flex: 0.68 1 0%;
+  min-width: 0;
+  transition: flex-grow 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.accordion-flex-panel.is-active {
+  flex: 4.4 1 0%;
+}
+
+.accordion-flex-panel .accordion-bg-img {
+  transform: scale(1.05);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-flex-panel.is-active .accordion-bg-img {
+  transform: scale(1.02);
+}
+
+.accordion-flex-panel:not(.is-active):hover .accordion-bg-img {
+  transform: scale(1.08);
+}
+
+.accordion-flex-panel .accordion-scrim {
+  background: rgba(6, 19, 38, 0.65);
+  transition: background 0.35s ease;
+}
+
+.accordion-flex-panel:not(.is-active):hover .accordion-scrim {
+  background: rgba(6, 19, 38, 0.5);
+}
+
+.accordion-flex-panel.is-active .accordion-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(6, 19, 38, 0.92),
+    rgba(6, 19, 38, 0.45) 55%,
+    rgba(6, 19, 38, 0.1)
+  );
+}
+
+.accordion-flex-panel .accordion-open-content {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-flex-panel.is-active .accordion-open-content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition-delay: 0.1s;
+}
+
+.accordion-flex-panel .accordion-collapsed-content {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.2s ease 0.08s;
+}
+
+.accordion-flex-panel.is-active .accordion-collapsed-content {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+
+.accordion-panel-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Layered Learning Deck photo layers */
+.deck-layer-back {
+  opacity: 0.55;
+  transform: translate3d(-18px, 18px, 0) scale(0.9) rotate(-5deg);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.deck-layer-mid {
+  opacity: 0.78;
+  transform: translate3d(16px, 10px, 0) scale(0.95) rotate(3deg);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.deck-front-swap {
+  animation: deckSwapFront 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.deck-text-swap,
+.hs-spotlight-anim {
+  animation: spotlightFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hide scrollbars cleanly for swipe carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal="fade"],
+  [data-reveal="mask"],
+  .word-token {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .animate-float-gentle,
+  .animate-float-gentle-alt,
+  .animate-hero-kenburns {
+    animation: none !important;
+    transform: none !important;
+  }
+}
