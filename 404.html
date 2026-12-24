@@ -8,11 +8,10 @@
       (function () {
         var valid = ['home', 'about', 'academics', 'teachers', 'facilities', 'events', 'gallery', 'contact'];
         var segments = window.location.pathname.split('/').filter(Boolean);
-        var last = segments[segments.length - 1] || '';
-        var hash = valid.indexOf(last.toLowerCase()) !== -1 ? '#' + last.toLowerCase() : '#home';
-        var basePath = valid.indexOf(last.toLowerCase()) !== -1
-          ? '/' + segments.slice(0, -1).join('/') + (segments.length > 1 ? '/' : '')
-          : './';
+        var last = (segments[segments.length - 1] || '').toLowerCase();
+        var isGithubProjectHost = /\.github\.io$/i.test(window.location.hostname);
+        var basePath = isGithubProjectHost && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        var hash = valid.indexOf(last) !== -1 ? '#' + last : '#home';
         window.location.replace(basePath + 'index.html' + hash);
       })();
     </script>

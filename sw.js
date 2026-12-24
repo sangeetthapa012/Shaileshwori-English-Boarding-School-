@@ -1,4 +1,4 @@
-const IMAGE_CACHE_NAME = 'sebs-images-v3';
+const IMAGE_CACHE_NAME = 'sebs-images-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -11,7 +11,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('sebs-images-') && key !== IMAGE_CACHE_NAME)
+            .filter((key) => key.startsWith('sebs-') && key !== IMAGE_CACHE_NAME)
             .map((key) => caches.delete(key))
         )
       )

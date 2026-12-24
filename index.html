@@ -78,6 +78,24 @@
       </div>
     </noscript>
 
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" id="sebs-entry-script" src="./js/app.js"></script>
+    <script>
+      (function () {
+        var entry = document.getElementById('sebs-entry-script');
+        if (!entry) return;
+        entry.addEventListener('error', function () {
+          if (window.__sebsAppBooted) return;
+          var main = document.getElementById('main-content');
+          if (!main || main.querySelector('[data-sebs-error-fallback]')) return;
+          main.innerHTML =
+            '<section data-sebs-error-fallback role="alert" style="max-width:520px;margin:12vh auto;padding:24px;text-align:center;font-family:system-ui,-apple-system,sans-serif;">' +
+            '<div style="width:56px;height:56px;border-radius:9999px;background:#0B1F3A;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin:0 auto 16px;">S</div>' +
+            '<h1 style="font-size:1.45rem;font-weight:700;color:#0B1F3A;margin:0 0 8px;">Shaileshwori English Boarding School</h1>' +
+            '<p style="font-size:0.95rem;line-height:1.6;color:#475569;margin:0 0 22px;">We could not load the website scripts right now. Please refresh your browser to try again.</p>' +
+            '<button type="button" onclick="window.location.reload()" style="background:#0B1F3A;color:#ffffff;border:none;border-radius:8px;padding:10px 22px;font-size:0.9rem;font-weight:600;cursor:pointer;">Reload Page</button>' +
+            '</section>';
+        });
+      })();
+    </script>
   </body>
 </html>
