@@ -18,7 +18,7 @@ const CAMPUS_IMAGES = {
   scienceComputerLab: "./assets/images/science_computer_lab_1796392232470.jpg",
   library: "./assets/images/school_library_study_1796392231375.jpg",
   sports: "./assets/aistudio/FB_IMG_1796530225554_59226992.jpg",
-  cultural: "./assets/images/cultural_annual_program_1796392233622.jpg"
+  cultural: "https://i.ibb.co/9mk2BQL7/FB-IMG-1798204433960.jpg"
 };
 const GLANCE_HIGHLIGHTS = [
   {
@@ -382,14 +382,6 @@ const FACILITIES = [
     image: CAMPUS_IMAGES.sports,
     imageAlt: "Students standing on the 1st, 2nd, and 3rd place podium during Sports Meet at Shaileshwori English Boarding School",
     imageObjectPosition: "object-[center_28%]"
-  },
-  {
-    id: "sanitation",
-    name: "Clean Drinking Water & Sanitation",
-    category: "Health & Hygiene",
-    description: "Filtered safe drinking water points and clean, regularly maintained restroom facilities supporting student health throughout the school day.",
-    highlights: ["Purified drinking water stations", "Separate hygienic washrooms", "Daily school cleanliness checks"],
-    illustrationType: "sanitation"
   },
   {
     id: "assembly-stage",
