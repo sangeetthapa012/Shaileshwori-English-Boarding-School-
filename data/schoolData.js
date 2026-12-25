@@ -747,8 +747,8 @@ const EDUCATION_PILLARS = [
 ];
 const PAGE_META = {
   home: {
-    title: "Shaileshwori English Boarding School | Dhangadhi-5, Kailali, Nepal",
-    description: "Shaileshwori English Boarding School in Dhangadhi-5, Kailali, Sudurpashchim Province, Nepal \u2014 Education with inspiration, encouragement and culture."
+    title: "Shaileshwori English Boarding School | Official Website",
+    description: "Welcome to Shaileshwori English Boarding School, Dhangadhi-5, Kailali. Discover our educational programs, facilities, teachers, admissions and school activities."
   },
   about: {
     title: "About Us | Shaileshwori English Boarding School",

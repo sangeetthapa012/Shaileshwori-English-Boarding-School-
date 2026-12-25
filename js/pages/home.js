@@ -81,13 +81,13 @@ export function render(state) {
       <div data-hero-parallax-content class="relative z-20 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
         <div class="max-w-2xl">
           <h1 class="hero-stagger-1 font-serif text-3xl leading-[1.18] font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
-            ${esc(data.schoolInfo.motto)}
+            ${esc(data.schoolInfo.name)}
           </h1>
 
-          <div class="hero-stagger-2 mt-4 flex flex-wrap items-center gap-2 text-xs font-medium tracking-wider text-amber-300 uppercase">
-            <span class="text-base font-semibold tracking-wide sm:text-lg lg:text-xl">${esc(data.schoolInfo.name)}</span>
+          <div class="hero-stagger-2 mt-4 flex flex-wrap items-center gap-2 text-amber-300">
+            <span class="font-serif text-lg font-semibold tracking-tight sm:text-xl">${esc(data.schoolInfo.motto)}</span>
             <span aria-hidden="true">·</span>
-            <span class="text-base font-semibold tracking-wide sm:text-lg lg:text-xl">${esc(data.schoolInfo.locationShort)}</span>
+            <span class="text-sm font-semibold tracking-wider uppercase sm:text-base">${esc(data.schoolInfo.locationShort)}</span>
           </div>
 
           <p class="hero-stagger-3 mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
